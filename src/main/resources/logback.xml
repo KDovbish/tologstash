@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration debug="true">
+
+    <!-- Передача логів до логстеша в форматі logstash json -->
+    <appender name="LOGSTASH" class="net.logstash.logback.appender.LogstashTcpSocketAppender">
+        <destination>${LOGSTASHADDR}</destination>
+        <keepAliveDuration>5 minutes</keepAliveDuration>
+        <encoder class="net.logstash.logback.encoder.LoggingEventCompositeJsonEncoder">
+            <providers>
+                <mdc/>
+                <context/>
+                <version/>
+                <logLevel/>
+                <loggerName/>
+
+                <timestamp>
+                    <fieldName>timestamp</fieldName>
+                    <pattern>yyyy-MM-dd HH:mm:ss.SSS</pattern>
+                </timestamp>
+
+                <pattern>
+                    <pattern>
+                        {
+                        "appName": "catalina"
+                        }
+                    </pattern>
+                </pattern>
+
+                <threadName/>
+                <message/>
+
+                <logstashMarkers/>
+                <arguments/>
+
+                <stackTrace/>
+            </providers>
+        </encoder>
+    </appender>
+
+
+    <!-- Передача логів на консоль в форматі logstash json -->
+    <!--
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="net.logstash.logback.encoder.LoggingEventCompositeJsonEncoder">
+            <providers>
+                <mdc/>
+                <context/>
+                <version/>
+                <logLevel/>
+                <loggerName/>
+                <timestamp>
+                    <fieldName>timestamp</fieldName>
+                    <pattern>yyyy-MM-dd HH:mm:ss.SSS</pattern>
+                </timestamp>
+                <pattern>
+                    <pattern>
+                        {
+                        "appName": "catalina"
+                        }
+                    </pattern>
+                </pattern>
+                <threadName/>
+                <message/>
+                <logstashMarkers/>
+                <arguments/>
+                <stackTrace/>
+            </providers>
+        </encoder>
+    </appender>
+    -->
+
+    <!-- Передача логів до файлу у форматі logstash json -->
+    <!--
+    <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+        <file>catalina_to_logstash_tofile.log</file>
+        <encoder class="net.logstash.logback.encoder.LoggingEventCompositeJsonEncoder">
+
+            <providers>
+                <mdc/>
+                <context/>
+                <version/>
+                <logLevel/>
+                <loggerName/>
+                <timestamp>
+                    <fieldName>timestamp</fieldName>
+                    <pattern>yyyy-MM-dd HH:mm:ss.SSS</pattern>
+                </timestamp>
+                <pattern>
+                    <pattern>
+                        {
+                        "appName": "catalina"
+                        }
+                    </pattern>
+                </pattern>
+                <threadName/>
+                <message/>
+                <logstashMarkers/>
+                <arguments/>
+                <stackTrace/>
+            </providers>
+
+        </encoder>
+    </appender>
+    -->
+
+
+    <!--
+    Харвестр будет читать catalina.out, отбирать строки которые нужно отослать на логстеш и из этих строк
+    будет выуживать уровень. Мне нужно чтобы логгер dk.tools.tologstash.Harvester мог быть способен отправлть
+    абсолютно любые уровни сообщений. Поэтому его уровень - TRACE.
+
+    TRACE, DEBUG, INFO, WARN, ERROR
+    -->
+    <logger name="dk.tools.tologstash.Harvester" level="TRACE">
+        <appender-ref ref="LOGSTASH"/>
+        <!-- <appender-ref ref="FILE"/> -->
+        <!-- <appender-ref ref="STDOUT"/> -->
+    </logger>
+
+    <root level="DEBUG"/>
+
+</configuration>
+
